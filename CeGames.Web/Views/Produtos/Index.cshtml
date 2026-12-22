@@ -44,6 +44,10 @@ else
                         <td class="text-end @(produto.LucroUnitario < 0 ? "text-danger" : "")">@produto.LucroUnitario.ToString("C")</td>
                         <td class="text-end">@produto.Quantidade</td>
                         <td class="text-end text-nowrap">
+                            @if (produto.Ativo && produto.Quantidade > 0)
+                            {
+                                <a class="btn btn-sm btn-primary" asp-controller="Vendas" asp-action="Nova" asp-route-produtoId="@produto.Id">Vender</a>
+                            }
                             <a class="btn btn-sm btn-outline-secondary" asp-action="Editar" asp-route-id="@produto.Id">Editar</a>
                             <form class="d-inline" method="post" asp-action="AlternarStatus" asp-route-id="@produto.Id">
                                 <button class="btn btn-sm btn-outline-secondary" type="submit">@(produto.Ativo ? "Desativar" : "Reativar")</button>

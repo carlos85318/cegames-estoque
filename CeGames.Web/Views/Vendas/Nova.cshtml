@@ -1,0 +1,31 @@
+@model NovaVenda
+@{
+    ViewData["Title"] = "Registrar venda";
+    var produto = Model.Produto!;
+}
+
+<h1 class="h3 mb-3">Registrar venda</h1>
+
+<p>
+    <strong>@produto.Nome</strong> (@produto.Plataforma)<br />
+    <span class="text-muted">Em estoque: @produto.Quantidade. Custo: @produto.Custo.ToString("C")</span>
+</p>
+
+<form method="post">
+    <input asp-for="ProdutoId" type="hidden" />
+    <div class="row">
+        <div class="col-sm-4 mb-3">
+            <label class="form-label" asp-for="Quantidade"></label>
+            <input class="form-control" asp-for="Quantidade" type="number" step="1" min="1" required />
+            <span class="text-danger" asp-validation-for="Quantidade"></span>
+        </div>
+        <div class="col-sm-4 mb-3">
+            <label class="form-label" asp-for="PrecoUnitario"></label>
+            <input class="form-control" asp-for="PrecoUnitario" type="number" step="0.01" min="0.01" required />
+            <div class="form-text">Mude aqui se deu desconto.</div>
+            <span class="text-danger" asp-validation-for="PrecoUnitario"></span>
+        </div>
+    </div>
+    <button class="btn btn-primary" type="submit">Registrar venda</button>
+    <a class="btn btn-link" asp-controller="Produtos" asp-action="Index">Cancelar</a>
+</form>
