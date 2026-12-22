@@ -1,0 +1,29 @@
+@model Produto
+
+<div class="mb-3">
+    <label class="form-label" asp-for="Nome"></label>
+    <input class="form-control" asp-for="Nome" required />
+    <span class="text-danger" asp-validation-for="Nome"></span>
+</div>
+<div class="mb-3">
+    <label class="form-label" asp-for="Plataforma"></label>
+    <input class="form-control" asp-for="Plataforma" placeholder="Ex.: PS5, Xbox, Switch, PC" required />
+    <span class="text-danger" asp-validation-for="Plataforma"></span>
+</div>
+<div class="row">
+    <div class="col-sm-4 mb-3">
+        <label class="form-label" asp-for="Custo"></label>
+        <input class="form-control" asp-for="Custo" type="number" step="0.01" min="0" required />
+        <span class="text-danger" asp-validation-for="Custo"></span>
+    </div>
+    <div class="col-sm-4 mb-3">
+        <label class="form-label" asp-for="Preco"></label>
+        <input class="form-control" asp-for="Preco" type="number" step="0.01" min="0.01" required />
+        <span class="text-danger" asp-validation-for="Preco"></span>
+    </div>
+    <div class="col-sm-4 mb-3">
+        <label class="form-label" asp-for="Quantidade"></label>
+        <input class="form-control" asp-for="Quantidade" type="number" step="1" min="0" required />
+        <span class="text-danger" asp-validation-for="Quantidade"></span>
+    </div>
+</div>
