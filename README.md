@@ -1,0 +1,26 @@
+# CeGames Estoque
+
+Oi! Eu sou o Carlos, estudante de Engenharia de Software, e este é o sistema que estou criando para a **CeGames**, minha loja de revenda de games.
+
+## Por que ele existe
+
+Quem revende precisa saber três coisas: o que tem em estoque, quanto pagou e quanto lucrou de verdade. Resolvi criar meu próprio sistema para responder isso rápido e aprender no caminho.
+
+## O que ele vai fazer
+
+- [ ] Cadastrar produtos com custo, preço e quantidade
+- [ ] Registrar vendas e dar baixa no estoque automaticamente
+- [ ] Mostrar o lucro por item e o total do mês
+- [ ] Ter login para proteger os dados
+
+Mais para a frente, quero colocar uma vitrine online para os clientes.
+
+## Tecnologias
+
+C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, HTML e CSS.
+
+## Como está hoje
+
+Em desenvolvimento. Vou marcando a lista acima conforme cada parte ficar pronta.
+
+Os dados usados aqui são fictícios.

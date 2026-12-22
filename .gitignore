@@ -1,0 +1,47 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# VS Code e Rider
+.vscode/
+.idea/
+
+# Compilacao
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+*.log
+
+# Testes
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Banco local
+*.mdf
+*.ldf
+*.ndf
+
+# Segredos e configuracoes locais
+.env
+.env.*
+appsettings.*.local.json
+secrets.json
+*.pfx
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
