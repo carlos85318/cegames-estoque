@@ -1,0 +1,12 @@
+@model Produto
+@{
+    ViewData["Title"] = "Novo produto";
+}
+
+<h1 class="h3 mb-3">Novo produto</h1>
+
+<form method="post">
+    <partial name="_Campos" model="Model" />
+    <button class="btn btn-primary" type="submit">Cadastrar</button>
+    <a class="btn btn-link" asp-action="Index">Cancelar</a>
+</form>
