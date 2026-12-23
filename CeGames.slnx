@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="CeGames.Tests/CeGames.Tests.csproj" />
   <Project Path="CeGames.Web/CeGames.Web.csproj" />
 </Solution>
