@@ -11,13 +11,26 @@ Quem revende precisa saber três coisas: o que tem em estoque, quanto pagou e qu
 - [x] Cadastrar produtos com custo, preço e quantidade
 - [x] Registrar vendas e dar baixa no estoque automaticamente
 - [x] Mostrar o lucro por item e o total do mês
-- [ ] Ter login para proteger os dados
+- [x] Ter login para proteger os dados
 
 Mais para a frente, quero colocar uma vitrine online para os clientes.
 
 ## Tecnologias
 
-C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, xUnit, HTML e CSS.
+C#, ASP.NET Core MVC, Entity Framework Core, ASP.NET Core Identity, SQL Server, xUnit, HTML e CSS.
+
+## Como rodar
+
+1. Instale o .NET 10 e o SQL Server Express.
+2. Crie o banco:
+
+```
+dotnet tool install --global dotnet-ef
+dotnet ef database update --project CeGames.Web
+```
+
+3. Abra o `CeGames.slnx` no Visual Studio e aperte F5.
+4. Na primeira vez, o sistema pede para criar o usuário da loja.
 
 ## Testes
 
