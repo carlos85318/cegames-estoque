@@ -4,8 +4,6 @@ namespace CeGames.Web.Models;
 
 public class Venda
 {
-    private static readonly TimeZoneInfo Brasilia = TimeZoneInfo.FindSystemTimeZoneById("America/Sao_Paulo");
-
     public int Id { get; set; }
 
     // O banco guarda em UTC, para a hora ficar certa mesmo se o servidor estiver em outro país.
@@ -25,7 +23,7 @@ public class Venda
     [Precision(10, 2)]
     public decimal CustoUnitario { get; set; }
 
-    public DateTime DataLocal => TimeZoneInfo.ConvertTimeFromUtc(DataUtc, Brasilia);
+    public DateTime DataLocal => HorarioDeBrasilia.DeUtc(DataUtc);
 
     public decimal Total => PrecoUnitario * Quantidade;
 

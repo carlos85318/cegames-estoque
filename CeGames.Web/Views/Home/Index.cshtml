@@ -1,9 +1,102 @@
+@model PainelDoMes
 @{
-    ViewData["Title"] = "Início";
+    ViewData["Title"] = "Painel do mês";
+    const int produtosNaTela = 5;
+    var anterior = Model.Mes.AddMonths(-1);
+    var proximo = Model.Mes.AddMonths(1);
 }
 
-<div class="text-center py-5">
-    <h1>CeGames Estoque</h1>
-    <p class="text-muted">Controle de estoque, vendas e lucro da loja.</p>
-    <a class="btn btn-primary" asp-controller="Produtos" asp-action="Index">Ver produtos</a>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0">Resumo de @Model.Mes.ToString("MMMM 'de' yyyy")</h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" asp-action="Index" asp-route-ano="@anterior.Year" asp-route-mes="@anterior.Month">Mês anterior</a>
+        @if (!Model.EhMesAtual)
+        {
+            <a class="btn btn-outline-secondary" asp-action="Index" asp-route-ano="@proximo.Year" asp-route-mes="@proximo.Month">Próximo mês</a>
+        }
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Total vendido</div>
+                <div class="fs-3">@Model.TotalVendido.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Lucro</div>
+                <div class="fs-3 @(Model.Lucro < 0 ? "text-danger" : "text-success")">@Model.Lucro.ToString("C")</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="text-muted">Vendas</div>
+                <div class="fs-3">@Model.Vendas</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <h2 class="h5">Produtos com mais lucro</h2>
+        @if (Model.Produtos.Count == 0)
+        {
+            <p class="text-muted">Nenhuma venda neste mês.</p>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th class="text-end">Unidades</th>
+                            <th class="text-end">Total vendido</th>
+                            <th class="text-end">Lucro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var produto in Model.Produtos.Take(produtosNaTela))
+                        {
+                            <tr>
+                                <td>@produto.Nome</td>
+                                <td class="text-end">@produto.Unidades</td>
+                                <td class="text-end">@produto.TotalVendido.ToString("C")</td>
+                                <td class="text-end @(produto.Lucro < 0 ? "text-danger" : "")">@produto.Lucro.ToString("C")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+    <div class="col-lg-4">
+        <h2 class="h5">Estoque baixo hoje</h2>
+        @if (Model.EstoqueBaixo.Count == 0)
+        {
+            <p class="text-muted">Nenhum produto acabando.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (var produto in Model.EstoqueBaixo)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Produtos" asp-action="Editar" asp-route-id="@produto.Id">@produto.Nome</a>
+                        <span class="badge @(produto.Quantidade == 0 ? "text-bg-danger" : "text-bg-warning")">
+                            @(produto.Quantidade == 0 ? "Esgotado" : $"Restam {produto.Quantidade}")
+                        </span>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
 </div>

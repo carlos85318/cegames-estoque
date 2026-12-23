@@ -10,7 +10,7 @@ Quem revende precisa saber três coisas: o que tem em estoque, quanto pagou e qu
 
 - [x] Cadastrar produtos com custo, preço e quantidade
 - [x] Registrar vendas e dar baixa no estoque automaticamente
-- [ ] Mostrar o lucro por item e o total do mês
+- [x] Mostrar o lucro por item e o total do mês
 - [ ] Ter login para proteger os dados
 
 Mais para a frente, quero colocar uma vitrine online para os clientes.
