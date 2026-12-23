@@ -1,0 +1,50 @@
+@model List<Venda>
+@{
+    ViewData["Title"] = "Vendas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Vendas</h1>
+    <a class="btn btn-primary" asp-controller="Produtos" asp-action="Index">Escolher produto para vender</a>
+</div>
+
+@if (TempData["Mensagem"] is string mensagem)
+{
+    <div class="alert alert-success" role="status">@mensagem</div>
+}
+
+@if (Model.Count == 0)
+{
+    <p class="text-muted">Nenhuma venda registrada ainda.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Data</th>
+                    <th>Produto</th>
+                    <th class="text-end">Quantidade</th>
+                    <th class="text-end">Preço por unidade</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-end">Lucro</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var venda in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@venda.DataLocal.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@venda.Produto.Nome</td>
+                        <td class="text-end">@venda.Quantidade</td>
+                        <td class="text-end">@venda.PrecoUnitario.ToString("C")</td>
+                        <td class="text-end">@venda.Total.ToString("C")</td>
+                        <td class="text-end @(venda.Lucro < 0 ? "text-danger" : "")">@venda.Lucro.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">A lista mostra até 100 vendas, das mais recentes para as mais antigas.</p>
+}
