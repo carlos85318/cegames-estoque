@@ -17,7 +17,15 @@ Mais para a frente, quero colocar uma vitrine online para os clientes.
 
 ## Tecnologias
 
-C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, HTML e CSS.
+C#, ASP.NET Core MVC, Entity Framework Core, SQL Server, xUnit, HTML e CSS.
+
+## Testes
+
+As contas de lucro, os totais do painel e o fuso horário têm testes unitários com xUnit. Para rodar:
+
+```
+dotnet test
+```
 
 ## Como está hoje
 
