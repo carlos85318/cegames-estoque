@@ -1,0 +1,32 @@
+@model FormularioDePrimeiroAcesso
+@{
+    ViewData["Title"] = "Primeiro acesso";
+}
+
+<div class="row justify-content-center">
+    <div class="col-sm-8 col-md-6 col-lg-4">
+        <h1 class="h3 mb-3">Primeiro acesso</h1>
+        <p class="text-muted">Crie o usuário da loja. Esta tela só aparece enquanto não existe nenhum.</p>
+
+        <form method="post">
+            <div class="text-danger mb-3" asp-validation-summary="ModelOnly"></div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Email"></label>
+                <input class="form-control" asp-for="Email" autocomplete="username" required autofocus />
+                <span class="text-danger" asp-validation-for="Email"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Senha"></label>
+                <input class="form-control" asp-for="Senha" autocomplete="new-password" minlength="@FormularioDePrimeiroAcesso.TamanhoMinimoDaSenha" required />
+                <div class="form-text">Use pelo menos @FormularioDePrimeiroAcesso.TamanhoMinimoDaSenha caracteres.</div>
+                <span class="text-danger" asp-validation-for="Senha"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="ConfirmacaoDaSenha"></label>
+                <input class="form-control" asp-for="ConfirmacaoDaSenha" autocomplete="new-password" required />
+                <span class="text-danger" asp-validation-for="ConfirmacaoDaSenha"></span>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Criar acesso</button>
+        </form>
+    </div>
+</div>
